@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Obsidian Crimson Gold Palette -->
+    <color name="obsidian_bg">#141619</color>
+    <color name="obsidian_surface">#1E2126</color>
+    <color name="obsidian_surface_elevated">#252930</color>
+    <color name="obsidian_stroke">#2E333B</color>
+
+    <color name="gold_primary">#D4AF5A</color>
+    <color name="gold_soft">#A8893E</color>
+
+    <color name="crimson_accent">#B8293D</color>
+    <color name="crimson_dark">#821B2A</color>
+
+    <color name="text_primary">#F5F2EB</color>
+    <color name="text_secondary">#9CA3AF</color>
+
+    <!-- Status Indicators -->
+    <color name="status_active">#22C55E</color>
+    <color name="status_warm">#F59E0B</color>
+    <color name="status_logout">#EF4444</color>
+</resources>
