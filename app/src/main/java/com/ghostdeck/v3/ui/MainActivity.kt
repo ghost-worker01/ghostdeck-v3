@@ -1,5 +1,6 @@
 package com.ghostdeck.v3.ui
 
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
@@ -17,6 +18,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.ghostdeck.v3.databinding.ActivityMainBinding
 import com.ghostdeck.v3.databinding.DialogEditAccountBinding
 import com.ghostdeck.v3.model.AccountSlot
+import com.ghostdeck.v3.util.AccountStorage
 import java.io.File
 import java.io.FileOutputStream
 
@@ -52,21 +54,17 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        for (i in 1..10) {
-            val existingAvatar = File(filesDir, "avatar_slot_$i.jpg")
-            accounts.add(
-                AccountSlot(
-                    id = i,
-                    name = "Akun $i",
-                    avatarPath = if (existingAvatar.exists()) existingAvatar.absolutePath else null
-                )
-            )
-        }
+        accounts.addAll(AccountStorage.load(this))
 
         adapter = AccountAdapter(
             items = accounts,
             onClick = { slot ->
-                Toast.makeText(this, "Membuka ${slot.name}...", Toast.LENGTH_SHORT).show()
+                val intent = Intent(this, WebViewActivity::class.java).apply {
+                    putExtra("SLOT_NAME", slot.name)
+                    putExtra("TARGET_URL", slot.targetUrl)
+                    putExtra("PROXY_CONFIG", slot.proxyConfig)
+                }
+                startActivity(intent)
             },
             onEdit = { slot -> showEditDialog(slot) },
             onMore = { view, slot -> showAccountMenu(view, slot) }
@@ -75,6 +73,11 @@ class MainActivity : AppCompatActivity() {
         binding.rvAccounts.layoutManager = LinearLayoutManager(this)
         binding.rvAccounts.adapter = adapter
         binding.tvAccountCount.text = "${accounts.size}/10"
+
+        // Ketuk kartu Jaringan untuk membuka Meeting Room sementara
+        binding.cardNetworkStatus.setOnClickListener {
+            startActivity(Intent(this, MeetingRoomActivity::class.java))
+        }
     }
 
     private fun showEditDialog(slot: AccountSlot) {
@@ -128,6 +131,7 @@ class MainActivity : AppCompatActivity() {
                     note = dialogBinding.etNote.text.toString().trim(),
                     avatarPath = pendingAvatarPath
                 )
+                AccountStorage.save(this, accounts)
                 adapter.notifyItemChanged(index)
             }
             dialog.dismiss()
@@ -138,11 +142,14 @@ class MainActivity : AppCompatActivity() {
 
     private fun showAccountMenu(anchor: View, slot: AccountSlot) {
         PopupMenu(this, anchor).apply {
-            menu.add("Reload Slot")
+            menu.add("Buka Meeting Room")
             menu.add("Clear Cache Only")
             menu.add("Reset Slot")
             setOnMenuItemClickListener { item ->
-                Toast.makeText(this@MainActivity, "${item.title}: ${slot.name}", Toast.LENGTH_SHORT).show()
+                when (item.title) {
+                    "Buka Meeting Room" -> startActivity(Intent(this@MainActivity, MeetingRoomActivity::class.java))
+                    else -> Toast.makeText(this@MainActivity, "${item.title}: ${slot.name}", Toast.LENGTH_SHORT).show()
+                }
                 true
             }
             show()
