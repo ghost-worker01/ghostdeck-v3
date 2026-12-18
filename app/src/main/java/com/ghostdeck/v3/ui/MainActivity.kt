@@ -109,7 +109,7 @@ class MainActivity : AppCompatActivity() {
                     val prefs = getSharedPreferences("ghostdeck_network", MODE_PRIVATE)
                     val country = prefs.getString("selected_country", "United States") ?: "United States"
                     val proxy = prefs.getString("global_proxy", "") ?: ""
-                    val loggedIn = accounts.count { it.status == AccountStatus.LOGGED_IN }
+                    val loggedIn = accounts.count { it.status != AccountStatus.LOGGED_OUT }
                     androidx.appcompat.app.AlertDialog.Builder(this)
                         .setTitle("GhostDeck Monitor")
                         .setMessage(
