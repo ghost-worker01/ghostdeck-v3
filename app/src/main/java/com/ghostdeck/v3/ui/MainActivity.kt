@@ -1,5 +1,8 @@
 package com.ghostdeck.v3.ui
 
+import com.ghostdeck.v3.R
+import com.ghostdeck.v3.model.AccountStatus
+
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
