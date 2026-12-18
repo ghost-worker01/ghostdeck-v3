@@ -86,7 +86,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:lineSpacingExtra="4dp"
-            android:text="Kirim topik di bawah untuk memulai diskusi relay antar-akun:\n• Akun 1: Pembuat / Eksekutor\n• Akun 2: Analis & Inovator\n• Akun 3: Reviewer / Pengkritik\n• Akun 4: Penyempurna / Finalizer\n"
+            android:text="Kirim topik di bawah untuk memulai diskusi relay antar-akun:\n• Akun 1: Pembuat / Eksekutor\n• Akun 2: Analis &amp; Inovator\n• Akun 3: Reviewer / Pengkritik\n• Akun 4: Penyempurna / Finalizer\n"
             android:textColor="@color/text_primary"
             android:textSize="13sp" />
     </ScrollView>
