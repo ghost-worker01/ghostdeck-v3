@@ -74,7 +74,67 @@ class MainActivity : AppCompatActivity() {
         binding.rvAccounts.adapter = adapter
         binding.tvAccountCount.text = "${accounts.size}/10"
 
+        binding.btnAddAccount.setOnClickListener {
+            val nextId = (accounts.maxOfOrNull { it.id } ?: 0) + 1
+            accounts.add(
+                AccountSlot(
+                    id = nextId,
+                    name = "Akun $nextId",
+                    targetUrl = "https://muse.ai",
+                    proxyConfig = "",
+                    note = "",
+                    avatarPath = null,
+                    status = AccountStatus.LOGGED_OUT
+                )
+            )
+            AccountStorage.save(this, accounts)
+            adapter.notifyItemInserted(accounts.size - 1)
+            binding.tvAccountCount.text = "${accounts.size}/10"
+            Toast.makeText(this, "Akun $nextId ditambahkan", Toast.LENGTH_SHORT).show()
+        }
+
         // Ketuk kartu Jaringan untuk membuka Meeting Room sementara
+        
+        binding.bottomNav.setOnItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.nav_accounts -> true
+                R.id.nav_meeting -> {
+                    startActivity(Intent(this, MeetingRoomActivity::class.java))
+                    false
+                }
+                R.id.nav_monitor -> {
+                    val prefs = getSharedPreferences("ghostdeck_network", MODE_PRIVATE)
+                    val country = prefs.getString("selected_country", "United States") ?: "United States"
+                    val proxy = prefs.getString("global_proxy", "") ?: ""
+                    val loggedIn = accounts.count { it.status == AccountStatus.LOGGED_IN }
+                    androidx.appcompat.app.AlertDialog.Builder(this)
+                        .setTitle("GhostDeck Monitor")
+                        .setMessage(
+                            "Total Slot: ${accounts.size}\n" +
+                            "Logged In: $loggedIn\n" +
+                            "Negara VPN: $country\n" +
+                            "Proxy Global: ${if (proxy.isBlank()) "DIRECT" else proxy}"
+                        )
+                        .setPositiveButton("Tutup", null)
+                        .show()
+                    false
+                }
+                R.id.nav_sessions -> {
+                    accounts.clear()
+                    accounts.addAll(AccountStorage.load(this))
+                    adapter.notifyDataSetChanged()
+                    binding.tvAccountCount.text = "${accounts.size}/10"
+                    Toast.makeText(this, "Sessions diperbarui (${accounts.size} slot)", Toast.LENGTH_SHORT).show()
+                    true
+                }
+                R.id.nav_setting -> {
+                    startActivity(Intent(this, NetworkActivity::class.java))
+                    false
+                }
+                else -> false
+            }
+        }
+
         binding.cardNetworkStatus.setOnClickListener {
             startActivity(Intent(this, NetworkActivity::class.java))
         }
@@ -145,6 +205,7 @@ class MainActivity : AppCompatActivity() {
             menu.add("Buka Meeting Room")
             menu.add("Clear Cache Only")
             menu.add("Reset Slot")
+            menu.add("Hapus Slot")
             setOnMenuItemClickListener { item ->
                 when (item.title) {
                     "Buka Meeting Room" -> startActivity(Intent(this@MainActivity, MeetingRoomActivity::class.java))

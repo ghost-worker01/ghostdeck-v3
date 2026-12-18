@@ -33,6 +33,21 @@
             android:orientation="horizontal"
             android:padding="16dp">
 
+            <FrameLayout
+                android:layout_width="54dp"
+                android:layout_height="54dp"
+                android:layout_marginEnd="12dp"
+                android:background="@drawable/bg_avatar_gold"
+                android:padding="0dp">
+
+                <ImageView
+                    android:id="@+id/ivHeaderLogo"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/logo_ghostdeck" />
+            </FrameLayout>
+
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -178,9 +193,11 @@
             android:id="@+id/bottomNav"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="#E61A1D22"
-            app:itemIconTint="@color/gold_primary"
-            app:itemTextColor="@color/text_primary"
+            android:background="@drawable/bg_bottom_nav"
+            android:layout_marginHorizontal="10dp"
+            android:layout_marginBottom="8dp"
+            app:itemIconTint="@color/selector_bottom_nav"
+            app:itemTextColor="@color/selector_bottom_nav"
             app:menu="@menu/bottom_nav_menu" />
     </LinearLayout>
 </FrameLayout>
