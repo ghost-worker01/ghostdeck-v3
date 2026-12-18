@@ -76,7 +76,7 @@ class MainActivity : AppCompatActivity() {
 
         // Ketuk kartu Jaringan untuk membuka Meeting Room sementara
         binding.cardNetworkStatus.setOnClickListener {
-            startActivity(Intent(this, MeetingRoomActivity::class.java))
+            startActivity(Intent(this, NetworkActivity::class.java))
         }
     }
 
