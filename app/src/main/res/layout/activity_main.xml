@@ -74,7 +74,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="10/10"
-                android:textColor="@color/text_primary"
+                android:textColor="@color/crimson_glow"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -128,7 +128,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="DIRECT"
-                android:textColor="@color/status_active"
+                android:textColor="@color/gold_primary"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
